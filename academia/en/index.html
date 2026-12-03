@@ -97,6 +97,11 @@ input:focus{border-color:var(--g)}
 .more .cov .img img{filter:saturate(.85)}
 .more .price{font-family:'Bebas Neue';font-size:1.6rem;margin-top:.5rem}
 .more .desc{font-size:.8rem;line-height:1.65;color:#777;margin-top:.4rem}
+.mentoria{padding:0 2.5rem 4rem;background:var(--mid)}
+.mentoria .box{display:flex;gap:2rem;align-items:center;justify-content:space-between;background:#fff;border-left:6px solid var(--g);padding:2rem 2.5rem}
+.mentoria h2{font-family:'Bebas Neue';font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:.04em;color:var(--osc);line-height:1}
+.mentoria p{font-size:.88rem;line-height:1.75;color:#555;margin-top:.6rem;max-width:620px}
+.mentoria .btn{white-space:nowrap}
 .more .goshop{display:inline-block;margin-top:.6rem;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t);border-bottom:1.5px solid var(--y);padding-bottom:.15rem}
 .crumbs{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 .crumbs a{color:rgba(255,255,255,.75);text-decoration:none}
@@ -175,6 +180,9 @@ footer a{color:rgba(255,255,255,.55)}
   .rnav a+a{border-left:0;border-top:1px solid var(--line)}
   .rnav a{padding:1.4rem 1.25rem}
   .pack{grid-template-columns:1fr}
+  .mentoria{padding:0 1.25rem 3rem}
+  .mentoria .box{flex-direction:column;align-items:flex-start;padding:1.5rem 1.25rem}
+  .mentoria .btn{width:100%;text-align:center}
   .sh{flex-direction:column;gap:.4rem}
 }
 </style>
@@ -209,7 +217,7 @@ es: {
   navStore:'Tienda', navMine:'Mi academia', navOut:'Salir', navCode:'Tengo un código', navIn:'Entrar',
   hello:'Tu', hello2:'academia', welcomeP:'Aquí está todo lo que tienes de Luis. Elige un curso, mira cada efecto en acción y después descubre cómo se hace.',
   myTit:'Mis cursos', myLab:'Efecto · Performance · Explicación', routinesN:'efectos', seenN:'vistos', videosN:'vídeos', of:'de',
-  moreTit:'Más de Luis', moreLab:'Para seguir aprendiendo', moreBtn:'Ver en la tienda', langOther:'EN', langName:'English',
+  moreTit:'Más de Luis', moreLab:'Para seguir aprendiendo', moreBtn:'Ver en la tienda', mentTit:'Mentoría para magos profesionales', mentP:'¿Tienes una rutina que quieres pulir, un show que quieres montar o una rutina de competencia? Cuéntame en qué estás y la llevamos al siguiente nivel.', mentBtn:'Escríbeme por WhatsApp', mentMsg:'Hola Luis, me interesa la mentoría para magos profesionales.', langOther:'EN', langName:'English',
   none:'Todavía no tienes contenido en esta academia. Si compraste con otro correo, sal y entra con ese.', noneCode:' Si tienes un código de conferencia, <a href="#/canjear">actívalo aquí</a>.', toStore:'Ver la tienda',
   course:'Curso en vídeo', startBtn:'Empezar por el primero', contBtn:'Seguir donde lo dejé', back:'← Mis cursos',
   rtTit:'Los efectos', rtLab:'Cada uno: performance + explicación', open:'Ver efecto →', seen:'Visto',
@@ -239,7 +247,7 @@ en: {
   navStore:'Shop', navMine:'My academy', navOut:'Sign out', navCode:'I have a code', navIn:'Sign in',
   hello:'Your', hello2:'academy', welcomeP:'Everything you own from Luis, in one place. Pick a course, watch each effect performed, then learn how it’s done.',
   myTit:'My courses', myLab:'Effect · Performance · Explanation', routinesN:'effects', seenN:'watched', videosN:'videos', of:'of',
-  moreTit:'More from Luis', moreLab:'Keep learning', moreBtn:'See in the shop', langOther:'ES', langName:'Español',
+  moreTit:'More from Luis', moreLab:'Keep learning', moreBtn:'See in the shop', mentTit:'Mentoring for professional magicians', mentP:'Have a routine you want to polish, a show you want to build or a competition act? Tell me where you are and we will take it to the next level.', mentBtn:'Message me on WhatsApp', mentMsg:'Hi Luis, I am interested in mentoring for professional magicians.', langOther:'ES', langName:'Español',
   none:'You don’t have any content in this academy yet. If you purchased with a different email, sign out and sign in with that one.', noneCode:' If you have a lecture code, <a href="#/canjear">redeem it here</a>.', toStore:'Visit the shop',
   course:'Video course', startBtn:'Start with the first effect', contBtn:'Continue where I left off', back:'← My courses',
   rtTit:'The effects', rtLab:'Each one: performance + explanation', open:'Watch effect →', seen:'Watched',
@@ -342,7 +350,16 @@ async function viewHome(){
         </a>`; }).join('')}</div>`
       : `<p class="lead" style="font-size:.9rem;line-height:1.75;color:#666">${TXT.none}${CODIGOS_ACTIVOS ? TXT.noneCode : ''}</p><a class="btn" style="margin-top:1.4rem" href="${TIENDA_URL || '#/tienda'}">${TXT.toStore}</a>`}
     </div></section>
-    ${moreHTML(list, mine)}`;
+    ${moreHTML(list, mine)}
+    ${mentoriaHTML()}`;
+}
+
+// Mentoría: no es una compra directa, lleva a una conversación por WhatsApp
+function mentoriaHTML(){
+  return `<section class="mentoria"><div class="max box">
+    <div><h2>${TXT.mentTit}</h2><p>${TXT.mentP}</p></div>
+    <a class="btn" href="https://wa.me/34624029216?text=${encodeURIComponent(TXT.mentMsg)}" target="_blank" rel="noopener">${TXT.mentBtn}</a>
+  </div></section>`;
 }
 
 // Productos que la persona aún no tiene (incluye los nuevos que publique Luis)
@@ -484,7 +501,8 @@ async function viewStore(){
             ${mine.has(c.id) ? `<a class="btn line" href="#/curso/${esc(c.slug)}">${TXT.owned}</a>`
               : `<div class="prod-price">${money(c.price_cents, c.currency)}</div><button class="btn" data-buy="${esc(c.slug)}">${TXT.buy}</button>`}
           </div></div>`).join('')}</div>
-    </div></section>`;
+    </div></section>
+    ${mentoriaHTML()}`;
   app.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy, b));
 }
 

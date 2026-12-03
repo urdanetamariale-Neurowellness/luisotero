@@ -130,6 +130,18 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 .btn-pack{background:var(--y);color:var(--g);padding:1rem 2.2rem;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.1em;text-decoration:none;white-space:nowrap;transition:opacity 0.2s;}
 .btn-pack:hover{opacity:0.85;}
 
+/* WHATSAPP FLOTANTE */
+.wa-float{position:fixed;right:1.25rem;bottom:1.25rem;z-index:200;display:flex;align-items:center;gap:.6rem;background:var(--g);color:#fff;text-decoration:none;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,74,.35);border:2px solid var(--y);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:transform .2s;}
+.wa-float:hover{transform:translateY(-3px);}
+.wa-float svg{width:22px;height:22px;flex-shrink:0;}
+/* MENTORIA PRO */
+.mpro{margin-top:2rem;background:var(--mid);padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-left:6px solid var(--r);}
+.mpro-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:.04em;color:var(--g);line-height:1;}
+.mpro-d{font-size:.9rem;line-height:1.75;color:#444;margin-top:.7rem;max-width:620px;}
+.btn-mpro{display:inline-flex;align-items:center;gap:.7rem;background:var(--g);color:#fff;padding:1rem 1.8rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;text-decoration:none;white-space:nowrap;transition:opacity .2s;}
+.btn-mpro:hover{opacity:.85;}
+.corp-arrow,.ment-arrow{text-decoration:none;}
+
 /* ACADEMIA */
 .academia{background:var(--g);padding:4.5rem 2.5rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4rem;}
 .academia-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,184,0,0.45);margin-bottom:1rem;display:block;}
@@ -177,6 +189,10 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
   .prod-grid{grid-template-columns:1fr 1fr;}
   .videos-grid{grid-template-columns:1fr;}
   .academia{grid-template-columns:1fr;gap:2rem;padding:3rem 1.25rem;}
+  .mpro{flex-direction:column;align-items:flex-start;padding:1.75rem 1.25rem;}
+  .btn-mpro{width:100%;justify-content:center;}
+  .wa-float{right:.9rem;bottom:.9rem;padding:.85rem;}
+  .wa-float span{display:none;}
   .pack{flex-direction:column;align-items:flex-start;padding:2rem 1.25rem;}
   .btn-pack{width:100%;text-align:center;}
   .btn-academia{width:100%;text-align:center;}
@@ -337,7 +353,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="corp-idx">01 — Conferencia</span>
         <h3 class="corp-name">La magia de las ventas</h3>
         <p class="corp-desc">Persuasión, atención y cierre. Para equipos comerciales que quieren vender sin parecer que venden. Con efectos reales dentro.</p>
-        <span class="corp-arrow">Saber más →</span>
+        <a class="corp-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20La%20magia%20de%20las%20ventas." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
     <div class="corp-card">
@@ -345,7 +361,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="corp-idx">02 — Conferencia</span>
         <h3 class="corp-name">La magia del servicio</h3>
         <p class="corp-desc">Experiencia de cliente y el arte de sorprender. Para equipos que tratan con personas y quieren que esas personas vuelvan.</p>
-        <span class="corp-arrow">Saber más →</span>
+        <a class="corp-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20La%20magia%20del%20servicio." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
     <div class="corp-card">
@@ -353,7 +369,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="corp-idx">03 — Conferencia</span>
         <h3 class="corp-name">Comunicación de impacto</h3>
         <p class="corp-desc">Cómo estructurar y entregar una idea para que se recuerde. Sin PowerPoint de 80 slides. Sin ponente que lea en voz alta.</p>
-        <span class="corp-arrow">Saber más →</span>
+        <a class="corp-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Comunicaci%C3%B3n%20de%20impacto." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
     <div class="corp-card">
@@ -361,7 +377,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="corp-idx">04 — Taller</span>
         <h3 class="corp-name">Presentaciones de impacto</h3>
         <p class="corp-desc">Formato taller. Humor, magia e improvisación aplicados a hablar en público. Para equipos que presentan y quieren que alguien los escuche de verdad.</p>
-        <span class="corp-arrow">Saber más →</span>
+        <a class="corp-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Presentaciones%20de%20impacto." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
   </div>
@@ -380,7 +396,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="ment-idx">01 — Para magos</span>
         <h3 class="ment-name">Mentoría para magos</h3>
         <p class="ment-desc">Para quien ya tiene base y quiere ir a otro nivel. Técnica, estructura y presentación individual. Sin atajos ni romanticismos sobre el arte.</p>
-        <span class="ment-arrow">Saber más →</span>
+        <a class="ment-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Mentor%C3%ADa%20para%20magos." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
     <div class="ment-card">
@@ -388,7 +404,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="ment-idx">02 — Para magos</span>
         <h3 class="ment-name">Formación avanzada en cartomagia</h3>
         <p class="ment-desc">Programas grupales para magos que ya saben y quieren saber más. Metodología, concepto y ejecución. Lo que no encuentras en YouTube.</p>
-        <span class="ment-arrow">Saber más →</span>
+        <a class="ment-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Formaci%C3%B3n%20avanzada%20en%20cartomagia." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
     <div class="ment-card">
@@ -396,7 +412,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="ment-idx">03 — Comunicación</span>
         <h3 class="ment-name">Mentoría de comunicación</h3>
         <p class="ment-desc">Para profesionales que quieren comunicar con la misma contundencia que un mago. Presentaciones, reuniones y discursos con humor, estructura e improvisación.</p>
-        <span class="ment-arrow">Saber más →</span>
+        <a class="ment-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Mentor%C3%ADa%20de%20comunicaci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
     <div class="ment-card">
@@ -404,7 +420,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <span class="ment-idx">04 — Desarrollo</span>
         <h3 class="ment-name">Desarrollo de habilidades</h3>
         <p class="ment-desc">Talleres para equipos que quieren mejorar cómo se expresan y conectan. Magia, humor e improvisación como herramientas reales de aprendizaje.</p>
-        <span class="ment-arrow">Saber más →</span>
+        <a class="ment-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Desarrollo%20de%20habilidades." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
   </div>
@@ -465,6 +481,13 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
     </div>
     <a href="#" class="btn-pack">Quiero el pack →</a>
   </div>
+  <div class="mpro">
+    <div>
+      <h3 class="mpro-t">Mentoría para magos profesionales</h3>
+      <p class="mpro-d">¿Tienes una rutina que quieres pulir, un show que quieres montar o una rutina de competencia? Cuéntame en qué estás y la llevamos al siguiente nivel.</p>
+    </div>
+    <a href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%20la%20mentor%C3%ADa%20para%20magos%20profesionales." target="_blank" rel="noopener" class="btn-mpro"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Escríbeme por WhatsApp</a>
+  </div>
 </section>
 
 <!-- ACADEMIA -->
@@ -509,6 +532,8 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
   </div>
   <div class="foot-copy">© 2026 · Luis Otero</div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Escríbeme</span></a>
 
 </body>
 </html>

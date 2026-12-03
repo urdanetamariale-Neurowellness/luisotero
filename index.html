@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luis Otero — Magia y Comedia</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{font-family:'DM Sans',sans-serif;background:#fff;color:#111;overflow-x:hidden;}
-:root{--y:#F5B800;--g:#14284A;--r:#9E1B26;--c:#FFFFFF;--t:#111111;--mid:#F3F1EC;--osc:#14284A;}
+:root{--y:#F5B800;--g:#14284A;--r:#9E1B26;--c:#FFFFFF;--t:#111111;--mid:#EEF2F8;--osc:#14284A;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
 /* NAV */
@@ -25,7 +25,7 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 /* HERO */
 .hero{background:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 62px);overflow:hidden;position:relative;}
 .hero-left{padding:3rem 2rem 3rem 7vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem;position:relative;z-index:2;}
-.hero-rotulo{width:min(100%,430px);height:auto;display:block;}
+.hero-rotulo{width:min(100%,400px);height:auto;display:block;}
 .hero-frase{width:min(100%,430px);height:auto;display:block;margin-top:-0.5rem;}
 .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
 .btn-negro{background:var(--g);color:#fff;padding:0.9rem 1.8rem;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:opacity 0.2s;display:inline-block;}
@@ -50,7 +50,7 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 .quien-titulo{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,4.5vw,4rem);letter-spacing:0.04em;color:#fff;line-height:0.95;margin-bottom:2rem;}
 .quien-titulo span{color:var(--y);}
 .quien-bio{font-size:0.88rem;line-height:1.9;color:rgba(255,255,255,0.48);margin-bottom:1.1rem;}
-.quien-bio em{color:rgba(255,255,255,0.82);font-style:italic;}
+.quien-bio em{color:#fff;font-style:normal;font-weight:500;}
 .logros{margin-top:2.5rem;}
 .logro{padding:0.9rem 0;border-top:1px solid rgba(255,255,255,0.06);}
 .logro:last-child{border-bottom:1px solid rgba(255,255,255,0.06);}
@@ -79,22 +79,22 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 /* SHOWS */
 .shows-intro{font-size:0.9rem;line-height:1.85;color:#555;max-width:620px;margin-bottom:3.5rem;}
 .shows-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
-.show-card{border:1.5px solid #E2E0D8;overflow:hidden;background:#fff;transition:border-color 0.2s,transform 0.2s;}
+.show-card{border:1.5px solid #D9E0EC;overflow:hidden;background:#fff;transition:border-color 0.2s,transform 0.2s;}
 .show-card:hover{border-color:var(--g);transform:translateY(-3px);}
 .show-img{width:100%;height:210px;object-fit:cover;display:block;}
 .show-body{padding:1.5rem;}
 .show-tag{font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--r);font-weight:500;margin-bottom:0.5rem;display:block;}
-.show-name{font-family:'Instrument Serif',serif;font-size:1.3rem;font-style:italic;margin-bottom:0.5rem;color:var(--t);}
+.show-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.04em;font-weight:400;margin-bottom:0.5rem;color:var(--g);}
 .show-desc{font-size:0.78rem;line-height:1.72;color:#888;}
 
 /* CORPORATIVO */
 .corp-banner{width:100%;max-height:420px;object-fit:contain;object-position:center;display:block;margin-bottom:3rem;background:var(--mid);}
 .corp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-.corp-card{background:#fff;border:1.5px solid #E2E0D8;overflow:hidden;transition:border-color 0.2s;}
+.corp-card{background:#fff;border:1.5px solid #D9E0EC;overflow:hidden;transition:border-color 0.2s;}
 .corp-card:hover{border-color:var(--t);}
 .corp-body{padding:1.75rem;}
 .corp-idx{font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:#CCC;margin-bottom:0.6rem;display:block;}
-.corp-name{font-family:'Instrument Serif',serif;font-size:1.3rem;font-style:italic;line-height:1.2;margin-bottom:0.6rem;color:var(--t);}
+.corp-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.04em;font-weight:400;line-height:1.05;margin-bottom:0.6rem;color:var(--g);}
 .corp-desc{font-size:0.78rem;line-height:1.75;color:#777;}
 .corp-arrow{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--r);font-weight:500;margin-top:1.1rem;display:block;}
 
@@ -105,19 +105,19 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 .ment-card:hover{border-color:rgba(255,255,255,0.22);}
 .ment-body{padding:1.75rem;}
 .ment-idx{font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.18);margin-bottom:0.6rem;display:block;}
-.ment-name{font-family:'Instrument Serif',serif;font-size:1.3rem;font-style:italic;line-height:1.2;margin-bottom:0.6rem;color:#fff;}
+.ment-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.04em;font-weight:400;line-height:1.05;margin-bottom:0.6rem;color:#fff;}
 .ment-desc{font-size:0.78rem;line-height:1.75;color:rgba(255,255,255,0.38);}
 .ment-arrow{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--y);font-weight:500;margin-top:1.1rem;display:block;}
 
 /* PRODUCTOS */
-.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#E2E0D8;}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#D9E0EC;}
 .prod-card{background:var(--c);overflow:hidden;transition:background 0.2s;display:flex;flex-direction:column;}
-.prod-card:hover{background:#EDEAE0;}
-.prod-img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-bottom:1px solid #E2E0D8;}
+.prod-card:hover{background:#E6ECF5;}
+.prod-img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-bottom:1px solid #D9E0EC;}
 .prod-body{padding:1.75rem 1.5rem;flex:1;display:flex;flex-direction:column;}
-.prod-n{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#E2DFD6;line-height:1;margin-bottom:0.5rem;display:block;}
-.prod-tipo{display:inline-block;font-size:0.54rem;letter-spacing:0.15em;text-transform:uppercase;border:1px solid #D5D3CA;padding:0.25rem 0.6rem;color:#AAA;margin-bottom:0.75rem;}
-.prod-name{font-family:'Instrument Serif',serif;font-size:1.15rem;font-style:italic;margin-bottom:0.5rem;color:var(--t);}
+.prod-n{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#D4DCEA;line-height:1;margin-bottom:0.5rem;display:block;}
+.prod-tipo{display:inline-block;font-size:0.54rem;letter-spacing:0.15em;text-transform:uppercase;border:1px solid #C9D3E3;padding:0.25rem 0.6rem;color:#AAA;margin-bottom:0.75rem;}
+.prod-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.04em;font-weight:400;line-height:1.05;margin-bottom:0.5rem;color:var(--g);}
 .prod-desc{font-size:0.75rem;line-height:1.72;color:#888;margin-bottom:1.25rem;flex:1;}
 .prod-link{font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--r);text-decoration:none;font-weight:500;}
 .prod-link:hover{text-decoration:underline;}
@@ -137,12 +137,14 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 .wa-float{position:fixed;right:1.25rem;bottom:1.25rem;z-index:200;display:flex;align-items:center;gap:.6rem;background:var(--g);color:#fff;text-decoration:none;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,74,.35);border:2px solid var(--y);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:transform .2s;}
 .wa-float:hover{transform:translateY(-3px);}
 .wa-float svg{width:22px;height:22px;flex-shrink:0;}
-/* MENTORIA PRO */
-.mpro{margin-top:2rem;background:var(--mid);padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-left:6px solid var(--r);}
-.mpro-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:.04em;color:var(--g);line-height:1;}
-.mpro-d{font-size:.9rem;line-height:1.75;color:#444;margin-top:.7rem;max-width:620px;}
-.btn-mpro{display:inline-flex;align-items:center;gap:.7rem;background:var(--g);color:#fff;padding:1rem 1.8rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;text-decoration:none;white-space:nowrap;transition:opacity .2s;}
-.btn-mpro:hover{opacity:.85;}
+/* A MEDIDA */
+.amedida{margin-top:1.5rem;background:#fff;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:6px solid var(--y);}
+.amedida-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:.04em;color:var(--g);line-height:1;}
+.amedida-d{font-size:.9rem;line-height:1.75;color:#444;margin-top:.7rem;max-width:620px;}
+.btn-amedida{background:var(--g);color:#fff;padding:1rem 2.2rem;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.1em;text-decoration:none;white-space:nowrap;transition:opacity .2s;}
+.btn-amedida:hover{opacity:.85;}
+.pack-r{text-align:center;}
+.pack-precio{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:.7rem;}
 .corp-arrow,.ment-arrow{text-decoration:none;}
 
 /* ACADEMIA */
@@ -192,8 +194,8 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
   .prod-grid{grid-template-columns:1fr 1fr;}
   .videos-grid{grid-template-columns:1fr;}
   .academia{grid-template-columns:1fr;gap:2rem;padding:3rem 1.25rem;}
-  .mpro{flex-direction:column;align-items:flex-start;padding:1.75rem 1.25rem;}
-  .btn-mpro{width:100%;justify-content:center;}
+  .amedida{flex-direction:column;align-items:flex-start;padding:1.75rem 1.25rem;}
+  .btn-amedida{width:100%;text-align:center;}
   .wa-float{right:.9rem;bottom:.9rem;padding:.85rem;}
   .wa-float span{display:none;}
   .pack{flex-direction:column;align-items:flex-start;padding:2rem 1.25rem;}
@@ -222,10 +224,10 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
 <nav>
   <a class="nav-logo" href="#inicio">Luis Otero</a>
   <div class="nav-links">
-    <a href="#quien">Quién es</a>
+    <a href="#quien">Quién soy</a>
     <a href="#shows">Shows</a>
     <a href="#corporativo">Corporativo</a>
-    <a href="#mentorias">Mentorías</a>
+    <a href="#mentorias">Mentoría y formación</a>
     <a href="#productos">Productos</a>
     <a href="#academia">Academia</a>
     <a href="#contacto" class="nav-btn">Hablemos</a>
@@ -236,8 +238,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
 <section class="hero" id="inicio">
   <div class="hero-left">
     <h1 class="sr-only">Luis Otero — Magia y comedia o viceversa</h1>
-    <img class="hero-rotulo" src="rotulo.png" alt="Luis Otero">
-    <img class="hero-frase" src="frase.png" alt="Magia y comedia o viceversa">
+    <img class="hero-rotulo" src="logo.png" alt="Luis Otero — Magia y comedia o viceversa">
     <div class="hero-btns">
       <a href="#shows" class="btn-negro">Ver servicios</a>
       <a href="#contacto" class="btn-outline">Hablemos</a>
@@ -273,11 +274,11 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
     <p class="quien-caption">Caraqueño · Más de 40 años en escena · Madrid</p>
   </div>
   <div>
-    <span class="quien-label">Quién es Luis Otero</span>
+    <span class="quien-label">Quién soy</span>
     <h2 class="quien-titulo">El mago sin<br>sombrero<br><span>ni varita.</span></h2>
-    <p class="quien-bio">En abril de 1984, mientras los demás recibían diplomas y trofeos, un chaval caraqueño de 12 años recibía una cajita de juegos de magia. <em>Y menos mal.</em></p>
-    <p class="quien-bio">Más de 40 años después, Luis Otero es uno de los ilusionistas latinoamericanos más reconocidos a nivel mundial. Caraqueño de origen, afincado en Madrid. Sin conejos, sin asistentes, sin corbatín. Solo cartas, humor y una capacidad poco razonable para hacer que el público no sepa qué acaba de pasar.</p>
-    <p class="quien-bio">Su estilo mezcla técnica de alto nivel con comedia que no avisa. <em>Magia y comedia. O viceversa.</em></p>
+    <p class="quien-bio">En abril de 1984, mientras los demás recibían diplomas y trofeos, yo, un chaval caraqueño de 12 años, recibía una cajita de juegos de magia. <em>Y menos mal.</em></p>
+    <p class="quien-bio">Más de 40 años después, soy uno de los ilusionistas latinoamericanos más reconocidos a nivel mundial. Caraqueño de origen, afincado en Madrid. Sin conejos, sin asistentes, sin corbatín. Solo cartas, humor y una capacidad poco razonable para hacer que el público no sepa qué acaba de pasar.</p>
+    <p class="quien-bio">Mi estilo mezcla técnica de alto nivel con comedia que no avisa. <em>Magia y comedia. O viceversa.</em></p>
     <div class="logros">
       <div class="logro"><span class="logro-txt">Primer latinoamericano en ser jurado en un campeonato mundial de magia — FISM China, 2009</span></div>
       <div class="logro"><span class="logro-txt">Conferencista en TEDx Tepuy (2012) y TEDx Pura Vida, Costa Rica (2019)</span></div>
@@ -292,7 +293,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
 <!-- VÍDEOS -->
 <section class="sec-c" id="videos">
   <div class="sh" style="border-bottom:2px solid var(--t);">
-    <h2 class="stit" style="color:var(--t);">Míralo en acción</h2>
+    <h2 class="stit" style="color:var(--t);">Mírame en acción</h2>
     <span class="slab" style="color:#AAA;">Shows · Conferencias · Magia</span>
   </div>
   <div class="videos-grid">
@@ -389,8 +390,8 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
 <!-- MENTORÍAS -->
 <section class="sec-o" id="mentorias">
   <div class="sh">
-    <h2 class="stit">Mentorías</h2>
-    <span class="slab">Para magos · Comunicación · Desarrollo</span>
+    <h2 class="stit">Mentorías y formaciones</h2>
+    <span class="slab">Magos · Comunicación · Equipos</span>
   </div>
   <img class="ment-banner" src="conferencia.png" alt="Luis Otero mentorías">
   <div class="ment-grid">
@@ -426,6 +427,13 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
         <a class="ment-arrow" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%3A%20Desarrollo%20de%20habilidades." target="_blank" rel="noopener">Consultar por WhatsApp →</a>
       </div>
     </div>
+  </div>
+  <div class="amedida">
+    <div>
+      <h3 class="amedida-t">Formaciones a la medida</h3>
+      <p class="amedida-d">¿Quieres trabajar con tu empresa? ¿Tienes un tema que necesita un diseño a tu medida? Cuéntame qué necesitas y lo construimos juntos.</p>
+    </div>
+    <a class="btn-amedida" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%20una%20formaci%C3%B3n%20a%20la%20medida%20para%20mi%20empresa." target="_blank" rel="noopener">Escríbeme →</a>
   </div>
 </section>
 
@@ -482,14 +490,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
       <h3 class="pack-t">Todos los productos, <span>un solo pack</span></h3>
       <p class="pack-d">Cartificios, Efectos Colaterales, Cartomagia para entendidos y Notas de conferencia juntos, en la academia.</p>
     </div>
-    <button type="button" class="btn-pack" data-buy="todo-luis-otero">Quiero el pack →</button>
-  </div>
-  <div class="mpro">
-    <div>
-      <h3 class="mpro-t">Mentoría para magos profesionales</h3>
-      <p class="mpro-d">¿Tienes una rutina que quieres pulir, un show que quieres montar o una rutina de competencia? Cuéntame en qué estás y la llevamos al siguiente nivel.</p>
-    </div>
-    <a href="https://wa.me/34624029216?text=Hola%20Luis%2C%20me%20interesa%20la%20mentor%C3%ADa%20para%20magos%20profesionales." target="_blank" rel="noopener" class="btn-mpro"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Escríbeme por WhatsApp</a>
+    <div class="pack-r"><div class="pack-precio">80 USD</div><button type="button" class="btn-pack" data-buy="todo-luis-otero">Quiero el pack →</button></div>
   </div>
 </section>
 
@@ -498,7 +499,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
   <div>
     <span class="academia-label">Plataforma de formación online</span>
     <h2 class="academia-titulo">Academia<br>Luis Otero</h2>
-    <p class="academia-desc">Todos los cursos y programas de Luis en un solo sitio. Accede a tu biblioteca, continúa donde lo dejaste y aprende a tu ritmo.</p>
+    <p class="academia-desc">Todos mis cursos y programas en un solo sitio. Entra a tu biblioteca, continúa donde lo dejaste y aprende a tu ritmo.</p>
   </div>
   <a href="https://luisotero.app.clientclub.net" target="_blank" class="btn-academia">Entrar a la Academia →</a>
 </section>
@@ -526,10 +527,10 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
 <footer>
   <div class="foot-logo">Luis Otero</div>
   <div class="foot-links">
-    <a href="#quien">Quién es</a>
+    <a href="#quien">Quién soy</a>
     <a href="#shows">Shows</a>
     <a href="#corporativo">Corporativo</a>
-    <a href="#mentorias">Mentorías</a>
+    <a href="#mentorias">Mentoría y formación</a>
     <a href="#productos">Productos</a>
     <a href="#academia">Academia</a>
   </div>

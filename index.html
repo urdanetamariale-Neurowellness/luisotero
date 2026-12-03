@@ -21,6 +21,16 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 .nav-links a:hover{color:var(--g);}
 .nav-btn{background:var(--g)!important;color:#fff!important;padding:0.5rem 1.2rem;font-weight:500;font-size:0.67rem!important;letter-spacing:0.08em;opacity:1!important;}
 .nav-btn:hover{background:#0d1c36!important;}
+.nav-acad{background:var(--y)!important;color:var(--g)!important;padding:0.5rem 1.2rem;font-weight:700;font-size:0.67rem!important;letter-spacing:0.08em;opacity:1!important;}
+.nav-acad:hover{background:#E0A800!important;}
+.nav-logo,.nav-links a{white-space:nowrap;}
+@media(max-width:1180px) and (min-width:901px){nav{padding:1rem 1.25rem;}.nav-links{gap:.95rem;}.nav-links a{font-size:.62rem;letter-spacing:.08em;}.nav-acad,.nav-btn{padding:.5rem .8rem;}}
+.nav-acad-m,.nav-toggle{display:none;}
+.nav-toggle{background:none;border:0;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--g);transition:transform .2s,opacity .2s;}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
 /* HERO */
 .hero{background:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 62px);overflow:hidden;position:relative;}
@@ -184,9 +194,18 @@ nav{background:#fff;border-bottom:1px solid #ECEAE4;display:flex;align-items:cen
 .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
 
 /* RESPONSIVE MOBILE */
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:.4rem 1.25rem 1.1rem;border-bottom:1px solid #ECEAE4;box-shadow:0 12px 20px rgba(20,40,74,.12);}
+  .nav-links.open{display:flex;}
+  .nav-links a{font-size:.8rem;padding:.95rem 0;border-bottom:1px solid #F0EEE8;color:var(--g);}
+  .nav-links .nav-acad{display:none;}
+  .nav-links .nav-btn{margin-top:.9rem;text-align:center;border-bottom:0;}
+  .nav-right{display:flex;align-items:center;gap:.5rem;}
+  .nav-acad-m{display:inline-block;background:var(--y);color:var(--g);font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.55rem .95rem;}
+  .nav-toggle{display:flex;}
+}
 @media(max-width:768px){
-  nav{padding:0.85rem 1.25rem;}
-  .nav-links{display:none;}
+  nav{padding:0.6rem 1rem 0.6rem 1.25rem;}
   .hero{grid-template-columns:1fr;min-height:auto;}
   .hero-left{padding:2rem 1.25rem 0;gap:1.1rem;align-items:center;}
   .hero-rotulo,.hero-frase{width:min(78%,340px);}
@@ -238,9 +257,13 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
     <a href="#shows">Shows</a>
     <a href="#corporativo">Corporativo</a>
     <a href="#mentorias">Mentoría y formación</a>
-    <a href="#productos">Productos</a>
-    <a href="#academia">Academia</a>
+    <a href="#productos">Productos para magos</a>
+    <a href="#academia" class="nav-acad">Academia</a>
     <a href="#contacto" class="nav-btn">Hablemos</a>
+  </div>
+  <div class="nav-right">
+    <a href="#academia" class="nav-acad-m">Academia</a>
+    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -450,7 +473,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
 <!-- PRODUCTOS -->
 <section class="sec-c" id="productos">
   <div class="sh" style="border-bottom:2px solid var(--t);">
-    <h2 class="stit" style="color:var(--t);">Productos</h2>
+    <h2 class="stit" style="color:var(--t);">Productos para magos</h2>
     <span class="slab" style="color:#AAA;">Libros · Cursos · Formación online</span>
   </div>
   <div class="prod-grid">
@@ -485,7 +508,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
       </div>
     </div>
     <div class="prod-card">
-      <img class="prod-img" src="notas.png" alt="Notas de conferencia">
+      <img class="prod-img" src="notas.jpg" alt="Lecture Notes — Luis Otero">
       <div class="prod-body">
         <span class="prod-n">04</span>
         <span class="prod-tipo">Descargable</span>
@@ -541,7 +564,7 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
     <a href="#shows">Shows</a>
     <a href="#corporativo">Corporativo</a>
     <a href="#mentorias">Mentoría y formación</a>
-    <a href="#productos">Productos</a>
+    <a href="#productos">Productos para magos</a>
     <a href="#academia">Academia</a>
   </div>
   <div class="foot-copy">© 2026 · Luis Otero</div>
@@ -583,6 +606,14 @@ footer{background:#0A0A08;color:rgba(255,255,255,0.18);padding:1.75rem 2.5rem;di
       btn.replaceWith(box);
     });
   });
+})();
+(function(){
+  var t=document.querySelector('.nav-toggle'),l=document.querySelector('.nav-links');
+  if(!t||!l)return;
+  function cerrar(){l.classList.remove('open');t.classList.remove('open');t.setAttribute('aria-expanded','false');}
+  t.addEventListener('click',function(){var o=l.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');});
+  l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',cerrar);});
+  document.querySelector('.nav-acad-m').addEventListener('click',cerrar);
 })();
 </script>
 </body>

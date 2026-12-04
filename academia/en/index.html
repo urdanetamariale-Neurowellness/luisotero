@@ -93,6 +93,7 @@ input:focus{border-color:var(--g)}
 .arrows{display:flex;gap:.6rem}
 .arrows a{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:.6rem 1rem;transition:border-color .2s,color .2s}
 .arrows a:hover{border-color:var(--y);color:var(--y)}
+.arrows a.off{opacity:.3;pointer-events:none}
 .more{background:var(--mid);padding:4rem 2.5rem 5rem;border-top:1px solid var(--line)}
 .more .cov .img img{filter:saturate(.85)}
 .more .price{font-family:'Bebas Neue';font-size:1.6rem;margin-top:.5rem}
@@ -219,10 +220,10 @@ es: {
   myTit:'Mis cursos', myLab:'Efecto · Performance · Explicación', routinesN:'efectos', seenN:'vistos', videosN:'vídeos', of:'de',
   moreTit:'Más de Luis', moreLab:'Para seguir aprendiendo', moreBtn:'Ver en la tienda', mentTit:'Mentoría para magos profesionales', mentP:'¿Tienes una rutina que quieres pulir, un show que quieres montar o una rutina de competencia? Cuéntame en qué estás y la llevamos al siguiente nivel.', mentBtn:'Escríbeme por WhatsApp', mentMsg:'Hola Luis, me interesa la mentoría para magos profesionales.', langOther:'EN', langName:'English',
   none:'Aún no hay cursos en esta cuenta. Si compraste con otro correo, sal y entra con ese; si acabas de pagar, puede tardar un minuto en aparecer.', noneCode:' Si tienes un código de conferencia, <a href="#/canjear">actívalo aquí</a>.', toStore:'Ver la tienda',
-  course:'Curso en vídeo', startBtn:'Empezar por el primero', contBtn:'Seguir donde lo dejé', back:'← Mis cursos',
+  course:'Curso en vídeo', startBtn:'Empezar por el primero', contBtn:'Seguir donde lo dejé', back:'← Todos mis productos',
   rtTit:'Los efectos', rtLab:'Cada uno: performance + explicación', open:'Ver efecto →', seen:'Visto',
   perf:'Performance', perfSub:'Así lo ve el público', expl:'Explicación', explSub:'Así se hace', noExpl:'La explicación de este efecto estará disponible pronto.',
-  markDone:'Marcar como visto', markUndo:'Marcar como pendiente', prev:'Efecto anterior', next:'Efecto siguiente', toList:'Volver a la lista',
+  markDone:'Marcar como visto', markUndo:'Marcar como pendiente', prev:'Efecto anterior', next:'Efecto siguiente', toList:'Volver a la lista', allMine:'Todos mis productos',
   langNames:{es:'Español',en:'Inglés'}, storeTit:'Tienda', storeLab:'Cursos · Notas · Formación online', buy:'Comprar', owned:'Ya es tuyo → Entrar', wait:'Un momento…', payFail:'No se pudo iniciar el pago',
   tagNotes:'Notas de conferencia', packDef:'Todos los cursos y las notas de conferencia en una sola compra.', packBuy:'Lo quiero todo', packOwned:'Ya lo tienes todo',
   access:'Acceso alumnos',
@@ -250,10 +251,10 @@ en: {
   myTit:'My courses', myLab:'Effect · Performance · Explanation', routinesN:'effects', seenN:'watched', videosN:'videos', of:'of',
   moreTit:'More from Luis', moreLab:'Keep learning', moreBtn:'See in the shop', mentTit:'Mentoring for professional magicians', mentP:'Have a routine you want to polish, a show you want to build or a competition act? Tell me where you are and we will take it to the next level.', mentBtn:'Message me on WhatsApp', mentMsg:'Hi Luis, I am interested in mentoring for professional magicians.', langOther:'ES', langName:'Español',
   none:'There are no courses in this account yet. If you purchased with a different email, sign out and sign in with that one; if you just paid, it may take a minute to appear.', noneCode:' If you have a lecture code, <a href="#/canjear">redeem it here</a>.', toStore:'Visit the shop',
-  course:'Video course', startBtn:'Start with the first effect', contBtn:'Continue where I left off', back:'← My courses',
+  course:'Video course', startBtn:'Start with the first effect', contBtn:'Continue where I left off', back:'← All my products',
   rtTit:'The effects', rtLab:'Each one: performance + explanation', open:'Watch effect →', seen:'Watched',
   perf:'Performance', perfSub:'What the audience sees', expl:'Explanation', explSub:'How it’s done', noExpl:'The explanation for this effect will be available soon.',
-  markDone:'Mark as watched', markUndo:'Mark as not watched', prev:'Previous effect', next:'Next effect', toList:'Back to the list',
+  markDone:'Mark as watched', markUndo:'Mark as not watched', prev:'Previous effect', next:'Next effect', toList:'Back to the list', allMine:'All my products',
   langNames:{es:'Spanish',en:'English'}, storeTit:'Shop', storeLab:'Courses · Notes · Online training', buy:'Buy now', owned:'Already yours → Enter', wait:'One moment…', payFail:'Payment could not be started',
   tagNotes:'Lecture notes', packDef:'Every course and the lecture notes in a single purchase.', packBuy:'I want it all', packOwned:'You own everything',
   access:'Student access',
@@ -443,8 +444,8 @@ async function viewRoutine(slug, lessonId){
   app.innerHTML = `
     <section class="rhead"><div class="max">
       <div class="rtop">
-        <div class="crumbs"><a href="#/">${TXT.navMine}</a> / <a href="#/curso/${esc(slug)}">${esc(c.title)}</a> / ${pad(i+1)} ${TXT.of} ${pad(lessons.length)}</div>
-        <div class="arrows">${prev ? `<a href="#/curso/${esc(slug)}/${prev.id}">← ${TXT.prev}</a>` : ''}${next ? `<a href="#/curso/${esc(slug)}/${next.id}">${TXT.next} →</a>` : ''}</div>
+        <div class="crumbs"><a href="#/">${TXT.allMine}</a> / <a href="#/curso/${esc(slug)}">${esc(c.title)}</a> / ${pad(i+1)} ${TXT.of} ${pad(lessons.length)}</div>
+        <div class="arrows">${prev ? `<a href="#/curso/${esc(slug)}/${prev.id}">← ${TXT.prev}</a>` : `<a class="off" aria-disabled="true">← ${TXT.prev}</a>`}${next ? `<a href="#/curso/${esc(slug)}/${next.id}">${TXT.next} →</a>` : `<a class="off" aria-disabled="true">${TXT.next} →</a>`}</div>
       </div>
       <h1><span>${pad(i+1)}</span> ${esc(L.title)}</h1>
       ${L.description ? `<p class="rdesc">${esc(L.description)}</p>` : '<div style="height:2rem"></div>'}
@@ -455,7 +456,7 @@ async function viewRoutine(slug, lessonId){
     </div></section>
     <section class="rfoot"><div class="max" style="width:100%;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;align-items:center">
       <button class="btn ${isSeen ? 'line' : 'y'}" id="mk">${isSeen ? '✓ ' + TXT.markUndo : TXT.markDone}</button>
-      <a class="btn line" href="#/curso/${esc(slug)}">${TXT.toList}</a>
+      <span style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn line" href="#/curso/${esc(slug)}">${TXT.toList}</a><a class="btn line" href="#/">${TXT.allMine}</a></span>
     </div></section>
     <div class="rnav">
       ${prev ? `<a href="#/curso/${esc(slug)}/${prev.id}"><small>← ${TXT.prev}</small><div>${esc(prev.title)}</div></a>` : '<span></span>'}
@@ -473,7 +474,7 @@ async function viewNotes(c){
     const wm = esc(session.user.email);
     app.innerHTML = `
       <section class="rhead"><div class="max">
-        <div class="crumbs"><a href="#/">${TXT.navMine}</a> / ${esc(c.title)}</div>
+        <div class="crumbs"><a href="#/">${TXT.allMine}</a> / ${esc(c.title)}</div>
         <h1>${esc(c.title)}</h1>
         <p class="rdesc">${np.total} ${TXT.pages}</p>
       </div></section>
@@ -496,7 +497,7 @@ async function viewNotes(c){
   const wm = esc(session.user.email);
   app.innerHTML = `
     <section class="rhead"><div class="max">
-      <div class="crumbs"><a href="#/">${TXT.navMine}</a> / ${esc(c.title)}</div>
+      <div class="crumbs"><a href="#/">${TXT.allMine}</a> / ${esc(c.title)}</div>
       <h1>${esc(c.title)}</h1>
       <p class="rdesc">${pages.length} ${TXT.pages}</p>
     </div></section>

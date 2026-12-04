@@ -280,7 +280,7 @@ document.getElementById('fhelp').innerHTML = TXT.help;
 if (DEMO) document.body.insertAdjacentHTML('afterbegin', `<div class="demo-banner">${TXT.demo}</div>`);
 
 const FROM_LINK = location.hash.includes('access_token');
-const LINK_TYPE = (location.hash.match(/type=(\w+)/) || [])[1]; // invite · recovery · signup
+const LINK_TYPE = (location.hash.match(/[#&]type=(\w+)/) || [])[1]; // invite · recovery · signup
 const sb = DEMO ? null : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
 let session = DEMO ? { user: { id:'demo', email: LANG === 'en' ? 'student@example.com' : 'alumno@ejemplo.com' } } : null;

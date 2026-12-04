@@ -70,7 +70,7 @@ input:focus{border-color:var(--g)}
 .phead .cover{aspect-ratio:2/3;width:100%;object-fit:cover;display:block;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .phead .label{color:rgba(255,255,255,.45);margin-bottom:1rem}
 .phead h1{font-family:'Bebas Neue';font-size:clamp(3.4rem,7vw,6.2rem);line-height:.9;letter-spacing:.03em;color:#FAFAF7}
-.phead .pdesc{font-family:'Instrument Serif';font-style:italic;font-size:1.55rem;line-height:1.35;color:rgba(255,255,255,.88);margin-top:1.4rem;max-width:560px}
+.phead .pdesc{font-family:'Instrument Serif';font-style:italic;font-size:1.3rem;line-height:1.4;color:rgba(255,255,255,.88);margin-top:1.4rem;max-width:600px;white-space:pre-line}
 .phead .facts{display:flex;gap:2.2rem;margin-top:2.2rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 .phead .facts b{display:block;font-family:'Bebas Neue';font-size:2.2rem;letter-spacing:.03em;color:var(--y);font-weight:400;line-height:1}
 .phead .acts{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap}
@@ -384,7 +384,7 @@ function moreHTML(list, mine){
       <a class="cov" href="${shopLink(c.slug)}">
         <div class="img">${c.cover_url ? `<img src="${esc(c.cover_url)}" alt="${esc(c.title)}">` : `<div class="ph">${esc(c.title)}</div>`}</div>
         <h3>${esc(c.title)}</h3>
-        ${c.description ? `<p class="desc">${esc(c.description)}</p>` : ''}
+        ${c.description ? `<p class="desc">${esc(c.description.split('\n\n')[0])}</p>` : ''}
         ${c.price_cents > 0 ? `<div class="price">${money(c.price_cents, c.currency)}</div>` : ''}
         <span class="goshop">${TXT.moreBtn} →</span>
       </a>`).join('')}</div>
@@ -530,7 +530,7 @@ async function viewStore(){
         <div class="prod-card" id="${esc(c.slug)}">
           ${c.cover_url ? `<img src="${esc(c.cover_url)}" alt="${esc(c.title)}">` : `<div class="ph">${esc(c.title)}</div>`}
           <div class="prod-body"><span class="prod-tipo">${tag(c)}</span>
-            <h3 class="prod-name">${esc(c.title)}</h3><p class="prod-desc">${esc(c.description || (c.kind === 'pack' ? TXT.packDef : ''))}</p>
+            <h3 class="prod-name">${esc(c.title)}</h3><p class="prod-desc">${esc((c.description || (c.kind === 'pack' ? TXT.packDef : '')).split('\n\n')[0])}</p>
             ${mine.has(c.id) ? `<a class="btn line" href="${c.kind === 'pack' ? '#/' : '#/curso/' + esc(c.slug)}">${c.kind === 'pack' ? TXT.packOwned : TXT.owned}</a>`
               : `<div class="prod-price">${money(c.price_cents, c.currency)}</div><button class="btn" data-buy="${esc(c.slug)}">${c.kind === 'pack' ? TXT.packBuy : TXT.buy}</button>`}
           </div></div>`).join('')}</div>

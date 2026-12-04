@@ -230,7 +230,7 @@ es: {
   login:['Entra a tu academia','Usa el correo con el que compraste.','Entrar'],
   signup:['Crea tu cuenta','Usa el mismo correo con el que compraste.','Crear cuenta'],
   reset:['Recupera tu contraseña','Escribe tu correo y te enviamos un enlace para crear una nueva.','Enviar'],
-  email:'tu@correo.com', pass:'Contraseña (mínimo 8 caracteres)', forgot:'¿Olvidaste tu contraseña?', first:'¿Primera vez?', create:'Crea tu cuenta', haveAcc:'Ya tengo cuenta: entrar',
+  email:'tu@correo.com', pass:'Contraseña (mínimo 8 caracteres)', help:'¿Problemas para entrar?', helpMail:'Escríbenos por correo', helpWa:'Escríbenos por WhatsApp', forgot:'¿Olvidaste tu contraseña?', first:'¿Primera vez?', create:'Crea tu cuenta', haveAcc:'Ya tengo cuenta: entrar',
   signupOk:'<strong>Casi listo.</strong> Te enviamos un correo para confirmar tu cuenta. Pulsa el enlace y entrarás directamente.',
   resetOk:'<strong>Listo.</strong> Revisa tu correo (y la carpeta de spam) para crear tu nueva contraseña.',
   errs:{'Invalid login credentials':'Correo o contraseña incorrectos. Si venías de la plataforma anterior, usa "¿Olvidaste tu contraseña?" para crear una nueva.','Email not confirmed':'Aún no has confirmado tu correo. Revisa tu bandeja (y spam).','User already registered':'Ya existe una cuenta con ese correo. Entra con tu contraseña o recupérala.'},
@@ -550,7 +550,9 @@ function viewLogin(next = '#/', mode = 'login'){
       ${mode !== 'reset' ? `<input type="password" id="pw" required minlength="8" placeholder="${TXT.pass}" autocomplete="${mode==='login'?'current-password':'new-password'}" style="margin-top:.6rem">` : ''}
       <button class="btn" style="margin-top:.8rem;width:100%">${T[2]}</button></form>
     <div class="msg" id="m"></div>
-    <p class="msg" style="margin-top:1.6rem">${mode === 'login' ? `<a href="#" data-m="reset">${TXT.forgot}</a> · ${TXT.first} <a href="#" data-m="signup">${TXT.create}</a>` : `<a href="#" data-m="login">${TXT.haveAcc}</a>`}</p>`);
+    <p class="msg" style="margin-top:1.6rem">${mode === 'login' ? `<a href="#" data-m="reset">${TXT.forgot}</a> · ${TXT.first} <a href="#" data-m="signup">${TXT.create}</a>` : `<a href="#" data-m="login">${TXT.haveAcc}</a>`}</p>
+    <div style="margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12)"><p class="msg" style="margin-bottom:.8rem">${TXT.help}</p>
+      <span style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn line" href="mailto:luisotero35@gmail.com?subject=Ayuda%20con%20la%20academia">${TXT.helpMail}</a><a class="btn line" href="https://wa.me/34624029216?text=Hola%20Luis%2C%20tengo%20un%20problema%20para%20entrar%20a%20la%20academia." target="_blank" rel="noopener">${TXT.helpWa}</a></span></div>`);
   app.querySelectorAll('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); viewLogin(next, a.dataset.m); });
   document.getElementById('f').onsubmit = async e => {
     e.preventDefault();

@@ -285,6 +285,7 @@ const sb = DEMO ? null : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
 let session = DEMO ? { user: { id:'demo', email: LANG === 'en' ? 'student@example.com' : 'alumno@ejemplo.com' } } : null;
 let courses = [];
+let allCourses = [];
 const demoSeen = new Set();
 
 const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -299,6 +300,13 @@ async function loadCourses(){
   if (DEMO) return courses = DEMO_DATA.courses.filter(c => c.lang === LANG);
   const { data } = await sb.from('courses').select('*').eq('lang', LANG).order('sort_order');
   return courses = data || [];
+}
+// Todos los cursos publicados, en cualquier idioma: "Mi academia" muestra lo que la persona tiene aunque lo comprara en el otro idioma
+async function loadAllCourses(){
+  if (allCourses.length) return allCourses;
+  if (DEMO) return allCourses = DEMO_DATA.courses;
+  const { data } = await sb.from('courses').select('*').order('sort_order');
+  return allCourses = data || [];
 }
 async function myEnrollments(){
   if (!session) return new Set();
@@ -330,14 +338,14 @@ function renderNav(){
     ? `<a href="${TIENDA_URL || '#/tienda'}" class="hide-m">${TXT.navStore}</a><a href="#/" class="nav-btn">${TXT.navMine}</a>${DEMO ? '' : `<button id="salir">${TXT.navOut}</button>`}`
     : `<a href="${TIENDA_URL || '#/tienda'}" class="hide-m">${TXT.navStore}</a>${CODIGOS_ACTIVOS ? `<a href="#/canjear" class="hide-m">${TXT.navCode}</a>` : ''}<a href="#/entrar" class="nav-btn">${TXT.navIn}</a>`);
   const s = document.getElementById('salir');
-  if (s) s.onclick = async () => { await sb.auth.signOut(); session = null; courses = []; go('#/entrar'); };
+  if (s) s.onclick = async () => { await sb.auth.signOut(); session = null; courses = []; allCourses = []; go('#/entrar'); };
 }
 
 // ---------- MI ACADEMIA ----------
 async function viewHome(){
   if (!session) return viewLogin();
-  const [list, mine, les, seen] = await Promise.all([loadCourses(), myEnrollments(), getLessons(), getSeen()]);
-  const own = list.filter(c => mine.has(c.id) && c.kind !== 'pack');
+  const [list, mine, les, seen, every] = await Promise.all([loadCourses(), myEnrollments(), getLessons(), getSeen(), loadAllCourses()]);
+  const own = every.filter(c => mine.has(c.id) && c.kind !== 'pack').sort((a, b) => (a.lang !== LANG) - (b.lang !== LANG) || a.sort_order - b.sort_order);
   const stat = id => { const ls = les.filter(l => l.course_id === id); return [ls.length, ls.filter(l => seen.has(l.id)).length]; };
   app.innerHTML = `
     <section class="welcome"><h1>${TXT.hello} <em>${TXT.hello2}</em></h1><p>${TXT.welcomeP}</p></section>
@@ -347,7 +355,7 @@ async function viewHome(){
         <a class="cov" href="#/curso/${esc(c.slug)}">
           <div class="img">${c.cover_url ? `<img src="${esc(c.cover_url)}" alt="${esc(c.title)}">` : `<div class="ph">${esc(c.title)}</div>`}</div>
           <h3>${esc(c.title)}</h3>
-          <div class="meta">${c.kind === 'notas' ? TXT.tagNotes : `${tot} ${TXT.routinesN} · ${d} ${TXT.seenN}`}</div>
+          <div class="meta">${c.lang !== LANG ? c.lang.toUpperCase() + ' · ' : ''}${c.kind === 'notas' ? TXT.tagNotes : `${tot} ${TXT.routinesN} · ${d} ${TXT.seenN}`}</div>
           ${c.kind === 'curso' && tot ? `<div class="bar"><i style="width:${Math.round(d*100/tot)}%"></i></div>` : ''}
         </a>`; }).join('')}</div>`
       : `<p class="lead" style="font-size:.9rem;line-height:1.75;color:#666">${TXT.none}${CODIGOS_ACTIVOS ? TXT.noneCode : ''}</p><a class="btn" style="margin-top:1.4rem" href="${TIENDA_URL || '#/tienda'}">${TXT.toStore}</a>`}
@@ -385,7 +393,7 @@ function moreHTML(list, mine){
 // ---------- PRODUCTO: descripción + menú de efectos ----------
 async function viewCourse(slug){
   if (!session) return viewLogin('#/curso/' + slug);
-  const c = (await loadCourses()).find(x => x.slug === slug);
+  const c = (await loadAllCourses()).find(x => x.slug === slug);
   if (!c) return page(`<p class="lead">${TXT.notFound}</p>`);
   if (!(await myEnrollments()).has(c.id)) return page(`<h2>${esc(c.title)}</h2><p class="lead">${TXT.notYours} (${esc(session.user.email)}).</p><a class="btn" href="#/tienda">${TXT.seeStore}</a>`);
   if (c.kind === 'notas') return viewNotes(c);
@@ -422,7 +430,7 @@ function vimeoSrc(v){
 }
 async function viewRoutine(slug, lessonId){
   if (!session) return viewLogin(`#/curso/${slug}/${lessonId}`);
-  const c = (await loadCourses()).find(x => x.slug === slug);
+  const c = (await loadAllCourses()).find(x => x.slug === slug);
   if (!c || !(await myEnrollments()).has(c.id)) return viewCourse(slug);
   const [lessons, seen] = await Promise.all([getLessons(c.id), getSeen()]);
   const i = Math.max(0, lessons.findIndex(l => l.id === lessonId));
@@ -554,7 +562,7 @@ function viewLogin(next = '#/', mode = 'login'){
     if (mode === 'reset') res = await sb.auth.resetPasswordForEmail(email, { redirectTo: backURL() });
     b.disabled = false;
     if (res.error){ m.className = 'msg err'; m.textContent = tr(res.error.message); return; }
-    if (mode === 'login'){ session = res.data.session; courses = []; renderNav(); go(next); return; }
+    if (mode === 'login'){ session = res.data.session; courses = []; allCourses = []; renderNav(); go(next); return; }
     if (mode === 'signup' && res.data.session){ session = res.data.session; renderNav(); go(next); return; }
     m.innerHTML = mode === 'signup' ? TXT.signupOk : TXT.resetOk;
   };
@@ -581,7 +589,7 @@ function viewRedeem(){
     const b = e.target.querySelector('button'); b.disabled = true;
     const { data, error } = await sb.rpc('redeem_code', { p_code: document.getElementById('cd').value });
     if (error){ const m = document.getElementById('m'); m.className='msg err'; m.textContent = error.message; b.disabled = false; }
-    else { courses = []; go('#/curso/' + data); }
+    else { courses = []; allCourses = []; go('#/curso/' + data); }
   };
 }
 function viewThanks(){

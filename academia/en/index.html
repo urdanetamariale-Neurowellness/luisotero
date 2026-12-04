@@ -517,24 +517,21 @@ async function buy(slug, btn){
   } catch(e){ alert(e.message); btn.disabled = false; btn.textContent = t; }
 }
 async function viewStore(){
-  // La tienda muestra todo lo publicado, en cualquier idioma, con el idioma indicado; primero el de esta academia
+  // Todo lo publicado, en cualquier idioma, con el idioma indicado; primero el de esta academia. El pack va como un producto más, al final de su idioma.
   const [list, mine] = await Promise.all([loadAllCourses(), myEnrollments()]);
-  const first = (a, b) => (a.lang !== LANG) - (b.lang !== LANG) || a.sort_order - b.sort_order;
-  const pack = list.filter(c => c.kind === 'pack' && c.published).sort(first)[0];
-  const items = list.filter(c => c.kind !== 'pack' && c.published).sort(first);
-  const tag = c => `${c.kind === 'notas' ? TXT.tagNotes : TXT.course} · ${TXT.langNames[c.lang] || c.lang}`;
+  const rank = c => (c.lang !== LANG) * 1000 + (c.kind === 'pack' ? 100 : 0) + (c.sort_order || 0);
+  const items = list.filter(c => c.published).sort((a, b) => rank(a) - rank(b));
+  const tag = c => `${c.kind === 'notas' ? TXT.tagNotes : c.kind === 'pack' ? 'Pack' : TXT.course} · ${TXT.langNames[c.lang] || c.lang}`;
   app.innerHTML = `
-    ${pack ? `<section class="pack"><div><span class="label" style="color:rgba(245,184,0,.5)">Pack</span><h2>${esc(pack.title)} <span style="font-size:.5em;opacity:.6">· ${TXT.langNames[pack.lang] || pack.lang}</span></h2><p>${esc(pack.description || TXT.packDef)}</p></div>
-      <div>${mine.has(pack.id) ? `<a class="btn y" href="#/">${TXT.packOwned}</a>` : `<div class="bebas" style="font-size:2.4rem;color:#fff;margin-bottom:.6rem">${money(pack.price_cents, pack.currency)}</div><button class="btn y" data-buy="${esc(pack.slug)}">${TXT.packBuy}</button>`}</div></section>` : ''}
     <section class="shelf"><div class="max">
       <div class="sh"><h2 class="stit">${TXT.storeTit}</h2><span class="slab">${TXT.storeLab}</span></div>
       <div class="prod-grid">${items.map(c => `
         <div class="prod-card" id="${esc(c.slug)}">
           ${c.cover_url ? `<img src="${esc(c.cover_url)}" alt="${esc(c.title)}">` : `<div class="ph">${esc(c.title)}</div>`}
           <div class="prod-body"><span class="prod-tipo">${tag(c)}</span>
-            <h3 class="prod-name">${esc(c.title)}</h3><p class="prod-desc">${esc(c.description || '')}</p>
-            ${mine.has(c.id) ? `<a class="btn line" href="#/curso/${esc(c.slug)}">${TXT.owned}</a>`
-              : `<div class="prod-price">${money(c.price_cents, c.currency)}</div><button class="btn" data-buy="${esc(c.slug)}">${TXT.buy}</button>`}
+            <h3 class="prod-name">${esc(c.title)}</h3><p class="prod-desc">${esc(c.description || (c.kind === 'pack' ? TXT.packDef : ''))}</p>
+            ${mine.has(c.id) ? `<a class="btn line" href="${c.kind === 'pack' ? '#/' : '#/curso/' + esc(c.slug)}">${c.kind === 'pack' ? TXT.packOwned : TXT.owned}</a>`
+              : `<div class="prod-price">${money(c.price_cents, c.currency)}</div><button class="btn" data-buy="${esc(c.slug)}">${c.kind === 'pack' ? TXT.packBuy : TXT.buy}</button>`}
           </div></div>`).join('')}</div>
     </div></section>
     ${mentoriaHTML()}`;

@@ -579,7 +579,7 @@ function viewSetPassword(next){
     const b = e.target.querySelector('button'); b.disabled = true;
     const { error } = await sb.auth.updateUser({ password: document.getElementById('pw').value });
     if (error){ const m = document.getElementById('m'); m.className='msg err'; m.textContent = tr(error.message); b.disabled = false; }
-    else go(next);
+    else { window.__recovery = false; go(next); }
   };
 }
 function viewRedeem(){
@@ -630,7 +630,14 @@ if (DEMO) route();
 else {
   sb.auth.onAuthStateChange((event, s) => {
     session = s;
-    if (FROM_LINK && s && (event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY')) afterLink();
+    // Enlace de recuperar contraseña: pide siempre la nueva contraseña, llegue el enlace con token en la URL (#) o con código (?code=)
+    if (event === 'PASSWORD_RECOVERY' && s){
+      window.__recovery = true; window.__redirected = true;
+      history.replaceState(null, '', location.pathname);
+      renderNav();
+      return viewSetPassword('#/');
+    }
+    if (FROM_LINK && s && event === 'SIGNED_IN') afterLink();
   });
   (async () => {
     const { data } = await sb.auth.getSession();
@@ -640,7 +647,7 @@ else {
       return page(`<h2>${TXT.expired}</h2><p class="lead">${TXT.expiredP}</p><a class="btn" href="#/entrar">${TXT.goIn}</a>`);
     }
     if (FROM_LINK && session) return afterLink();
-    if (!FROM_LINK) route();
+    if (!FROM_LINK && !window.__recovery) route();
   })();
 }
 </script>

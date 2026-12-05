@@ -1,0 +1,28 @@
+# Latido diario: una petición de lectura a cada proyecto de Supabase del plan gratuito
+# para que no se pause por inactividad (Supabase pausa tras 1 semana sin actividad).
+# Usa solo las claves publicables (públicas por diseño; la seguridad la dan las políticas RLS).
+name: Latido Supabase
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Academia de Luis Otero
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 \
+            -H "apikey: sb_publishable__qdirRsSxuS0ZL4csAWsHA_bwMJ2EcL" \
+            "https://cszqpozmtdflzacbopdq.supabase.co/rest/v1/courses?select=id&limit=1")
+          echo "academia-luis-otero: HTTP $code"
+          case "$code" in 2*) ;; *) exit 1;; esac
+      - name: Criterio en Accion
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 \
+            -H "apikey: sb_publishable_qrnPPaGgHCjk4luP2kychQ_zXJdqnel" \
+            "https://cbopeledzusrspugsary.supabase.co/rest/v1/configuracion?select=*&limit=1")
+          echo "criterio-en-accion: HTTP $code"
+          case "$code" in 2*) ;; *) exit 1;; esac

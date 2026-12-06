@@ -523,10 +523,13 @@ async function buy(slug, btn){
 async function viewStore(packFirst){
   // Todo lo publicado, en cualquier idioma, con el idioma indicado; primero el de esta academia. El pack va como un producto más, al final de su idioma.
   const [list, mine] = await Promise.all([loadAllCourses(), myEnrollments()]);
-  const rank = c => (c.lang !== LANG) * 1000 + (c.kind === 'pack' ? (packFirst ? -100 : 100) : 0) + (c.sort_order || 0);
-  const items = list.filter(c => c.published).sort((a, b) => rank(a) - rank(b));
+  const rank = c => (c.lang !== LANG) * 1000 + (c.kind === 'pack' ? 100 : 0) + (c.sort_order || 0);
+  const packBanner = packFirst ? list.filter(c => c.kind === 'pack' && c.published).sort((a, b) => rank(a) - rank(b))[0] : null;
+  const items = list.filter(c => c.published && !(packBanner && c.id === packBanner.id)).sort((a, b) => rank(a) - rank(b));
   const tag = c => `${c.kind === 'notas' ? TXT.tagNotes : c.kind === 'pack' ? 'Pack' : TXT.course} · ${TXT.langNames[c.lang] || c.lang}`;
   app.innerHTML = `
+    ${packBanner ? `<section class="pack"><div><span class="label" style="color:rgba(245,184,0,.5)">Pack</span><h2>${esc(packBanner.title)} <span style="font-size:.5em;opacity:.6">· ${TXT.langNames[packBanner.lang] || packBanner.lang}</span></h2><p>${esc((packBanner.description || TXT.packDef).split('\n\n')[0])}</p></div>
+      <div>${mine.has(packBanner.id) ? `<a class="btn y" href="#/">${TXT.packOwned}</a>` : `<div class="bebas" style="font-size:2.4rem;color:#fff;margin-bottom:.6rem">${money(packBanner.price_cents, packBanner.currency)}</div><button class="btn y" data-buy="${esc(packBanner.slug)}">${TXT.packBuy}</button>`}</div></section>` : ''}
     <section class="shelf"><div class="max">
       <div class="sh"><h2 class="stit">${TXT.storeTit}</h2><span class="slab">${TXT.storeLab}</span></div>
       <div class="prod-grid">${items.map(c => `

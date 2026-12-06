@@ -520,10 +520,10 @@ async function buy(slug, btn){
     if (d.url) location.href = d.url; else throw new Error(d.error || TXT.payFail);
   } catch(e){ alert(e.message); btn.disabled = false; btn.textContent = t; }
 }
-async function viewStore(){
+async function viewStore(packFirst){
   // Todo lo publicado, en cualquier idioma, con el idioma indicado; primero el de esta academia. El pack va como un producto más, al final de su idioma.
   const [list, mine] = await Promise.all([loadAllCourses(), myEnrollments()]);
-  const rank = c => (c.lang !== LANG) * 1000 + (c.kind === 'pack' ? 100 : 0) + (c.sort_order || 0);
+  const rank = c => (c.lang !== LANG) * 1000 + (c.kind === 'pack' ? (packFirst ? -100 : 100) : 0) + (c.sort_order || 0);
   const items = list.filter(c => c.published).sort((a, b) => rank(a) - rank(b));
   const tag = c => `${c.kind === 'notas' ? TXT.tagNotes : c.kind === 'pack' ? 'Pack' : TXT.course} · ${TXT.langNames[c.lang] || c.lang}`;
   app.innerHTML = `
@@ -613,6 +613,7 @@ async function route(){
     case '': return viewHome();
     case 'entrar': return session ? go('#/') : viewLogin();
     case 'tienda': return viewStore();
+    case 'pack': return viewStore(true); // enlace para compartir: tienda con el pack primero
     case 'canjear': return CODIGOS_ACTIVOS ? viewRedeem() : go('#/');
     case 'curso': return parts[2] ? viewRoutine(parts[1], parts[2]) : viewCourse(parts[1]);
     case 'gracias': return viewThanks();

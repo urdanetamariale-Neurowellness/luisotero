@@ -293,7 +293,7 @@ let allCourses = [];
 const demoSeen = new Set();
 
 const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = (c, cur) => new Intl.NumberFormat(TXT.locale, {style:'currency', currency:(cur||'usd').toUpperCase(), maximumFractionDigits:0}).format(c/100);
+const money = (c, cur) => new Intl.NumberFormat(TXT.locale, {style:'currency', currency:(cur||'eur').toUpperCase(), maximumFractionDigits:0}).format(c/100);
 const pad = n => String(n).padStart(2, '0');
 const go = h => { location.hash = h; };
 const page = inner => app.innerHTML = `<section class="page"><div class="narrow">${inner}</div></section>`;

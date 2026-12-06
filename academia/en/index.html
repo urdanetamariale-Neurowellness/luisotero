@@ -231,7 +231,8 @@ es: {
   signup:['Crea tu cuenta','Usa el mismo correo con el que compraste.','Crear cuenta'],
   reset:['Recupera tu contraseña','Escribe tu correo y te enviamos un enlace para crear una nueva.','Enviar'],
   email:'tu@correo.com', pass:'Contraseña (mínimo 8 caracteres)', forgot:'¿Olvidaste tu contraseña?', first:'¿Primera vez?', create:'Crea tu cuenta', haveAcc:'Ya tengo cuenta: entrar',
-  signupOk:'<strong>Casi listo.</strong> Te enviamos un correo para confirmar tu cuenta. Pulsa el enlace y entrarás directamente.',
+  signupOk:'<strong>Casi listo.</strong> Te enviamos un correo para confirmar tu cuenta. Pulsa el enlace y después entra con tu correo y tu contraseña.',
+  confirmed:'<strong>Correo confirmado.</strong> Ya puedes entrar con tu correo y la contraseña que elegiste.',
   resetOk:'<strong>Listo.</strong> Revisa tu correo (y la carpeta de spam) para crear tu nueva contraseña.',
   errs:{'Invalid login credentials':'Correo o contraseña incorrectos. Si venías de la plataforma anterior, usa "¿Olvidaste tu contraseña?" para crear una nueva.','Email not confirmed':'Aún no has confirmado tu correo. Revisa tu bandeja (y spam).','User already registered':'Ya existe una cuenta con ese correo. Entra con tu contraseña o recupérala.'},
   setH:'Crea tu contraseña', setP:'Con ella entrarás a partir de ahora desde cualquier dispositivo.', min8:'Mínimo 8 caracteres', save:'Guardar y entrar',
@@ -262,7 +263,8 @@ en: {
   signup:['Create your account','Use the same email you purchased with.','Create account'],
   reset:['Reset your password','Enter your email and we’ll send you a link to create a new one.','Send'],
   email:'you@email.com', pass:'Password (at least 8 characters)', help:'Trouble signing in?', helpMail:'Email us', helpWa:'Message us on WhatsApp', forgot:'Forgot your password?', first:'First time here?', create:'Create your account', haveAcc:'I already have an account: sign in',
-  signupOk:'<strong>Almost there.</strong> We sent you an email to confirm your account. Click the link and you’ll be signed in.',
+  signupOk:'<strong>Almost there.</strong> We sent you an email to confirm your account. Click the link, then sign in with your email and password.',
+  confirmed:'<strong>Email confirmed.</strong> You can now sign in with your email and the password you chose.',
   resetOk:'<strong>Done.</strong> Check your inbox (and spam folder) to create your new password.',
   errs:{'Invalid login credentials':'Wrong email or password. If you were a student on our previous platform, use "Forgot your password?" to create a new one.','Email not confirmed':'You haven’t confirmed your email yet. Check your inbox (and spam).','User already registered':'An account with this email already exists. Sign in or reset your password.'},
   setH:'Create your password', setP:'You’ll use it from now on to sign in from any device.', min8:'At least 8 characters', save:'Save and enter',
@@ -282,6 +284,7 @@ if (DEMO) document.body.insertAdjacentHTML('afterbegin', `<div class="demo-banne
 
 const FROM_LINK = location.hash.includes('access_token');
 const LINK_TYPE = (location.hash.match(/[#&]type=(\w+)/) || [])[1]; // invite · recovery · signup
+let LINK_PENDING = FROM_LINK; // mientras se procesa un enlace del correo, la ruta normal no debe pintar la portada encima
 const sb = DEMO ? null : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
 let session = DEMO ? { user: { id:'demo', email: LANG === 'en' ? 'student@example.com' : 'alumno@ejemplo.com' } } : null;
@@ -579,7 +582,7 @@ function viewSetPassword(next){
     const b = e.target.querySelector('button'); b.disabled = true;
     const { error } = await sb.auth.updateUser({ password: document.getElementById('pw').value });
     if (error){ const m = document.getElementById('m'); m.className='msg err'; m.textContent = tr(error.message); b.disabled = false; }
-    else { window.__recovery = false; go(next); }
+    else { window.__recovery = false; LINK_PENDING = false; if (location.hash === next) route(); else go(next); }
   };
 }
 function viewRedeem(){
@@ -602,7 +605,7 @@ function viewThanks(){
 // ---------- RUTAS ----------
 async function route(){
   const h = location.hash;
-  if (h.includes('access_token') || h.includes('error_description')) return;
+  if (h.includes('access_token') || h.includes('error_description') || LINK_PENDING || window.__recovery) return;
   renderNav();
   const parts = h.replace(/^#\/?/, '').split('/');
   window.scrollTo(0, 0);
@@ -616,14 +619,20 @@ async function route(){
     default: { await viewStore(); document.getElementById(parts[0])?.scrollIntoView(); } // vuelta desde Stripe
   }
 }
-function afterLink(){
+async function afterLink(){
   if (window.__redirected) return;
   window.__redirected = true;
   let next = '#/'; try { next = sessionStorage.getItem('next') || next; sessionStorage.removeItem('next'); } catch(_){}
   history.replaceState(null, '', location.pathname);
-  renderNav();
-  if (LINK_TYPE === 'invite' || LINK_TYPE === 'recovery') viewSetPassword(next);
-  else { location.hash = next; route(); }
+  if (LINK_TYPE === 'invite' || LINK_TYPE === 'recovery'){ window.__recovery = true; renderNav(); return viewSetPassword(next); }
+  if (LINK_TYPE === 'signup'){
+    // Correo confirmado: se pide entrar con correo y contraseña, no se entra solo
+    await sb.auth.signOut(); session = null; LINK_PENDING = false; renderNav();
+    viewLogin(next, 'login');
+    const m = document.getElementById('m'); if (m) m.innerHTML = TXT.confirmed;
+    return;
+  }
+  LINK_PENDING = false; renderNav(); location.hash = next; route();
 }
 window.addEventListener('hashchange', route);
 if (DEMO) route();

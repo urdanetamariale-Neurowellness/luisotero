@@ -241,6 +241,7 @@ es: {
   notesSoon:'Las notas se están preparando. Vuelve pronto.', pages:'páginas',
   paid:'Pago recibido', thanks:'¡Gracias! <em>Ya es tuyo.</em>', paidIn:'El contenido ya está en tu academia.',
   paidOut:'Te hemos enviado un correo de compra confirmada. <strong>Revisa tu bandeja de entrada y también la carpeta de spam.</strong> Para entrar, pulsa «Crear cuenta» con ese mismo correo y elige tu contraseña. Si ya tenías cuenta, entra con tu correo y contraseña de siempre.', toMine:'Ir a mi academia',
+  confirmH:'Un paso más', confirmP:'Pulsa el botón para continuar. El enlace del correo solo funciona una vez.', confirmBtn:'Continuar',
   expired:'El enlace ha caducado', expiredP:'Los enlaces del correo duran poco por seguridad. Si ya tienes contraseña, entra normalmente; si no, usa "¿Olvidaste tu contraseña?" para recibir uno nuevo.', goIn:'Ir a entrar',
   demo:'Vista de muestra · así ve la academia un alumno que compró Cartificios',
   demoNotes:'Vista de muestra: aquí solo se ven las primeras páginas. Quien compra las notas las ve todas', locked:'páginas más en las notas completas',
@@ -273,6 +274,7 @@ en: {
   notesSoon:'The notes are being prepared. Check back soon.', pages:'pages',
   paid:'Payment received', thanks:'Thank you! <em>It’s yours.</em>', paidIn:'The content is already in your academy.',
   paidOut:'We’ve sent you a purchase confirmation email. <strong>Check your inbox and also your spam folder.</strong> To get in, click “Create your account” with that same email and choose your password. If you already had an account, sign in with your usual email and password.', toMine:'Go to my academy',
+  confirmH:'One more step', confirmP:'Press the button to continue. The link in the email only works once.', confirmBtn:'Continue',
   expired:'This link has expired', expiredP:'Email links are short-lived for security. If you already have a password, just sign in; otherwise use "Forgot your password?" to get a new link.', goIn:'Go to sign in',
   demo:'Preview · this is how a student who bought Cartificios and the Lecture Notes sees the academy',
   demoNotes:'Preview: only the first pages are shown here. Students who buy the notes see all', locked:'more pages in the full notes',
@@ -284,7 +286,9 @@ if (DEMO) document.body.insertAdjacentHTML('afterbegin', `<div class="demo-banne
 
 const FROM_LINK = location.hash.includes('access_token');
 const LINK_TYPE = (location.hash.match(/[#&]type=(\w+)/) || [])[1]; // invite · recovery · signup
-let LINK_PENDING = FROM_LINK; // mientras se procesa un enlace del correo, la ruta normal no debe pintar la portada encima
+const _q = new URLSearchParams(location.search);
+const TOKEN_HASH = _q.get('token_hash'), TOKEN_TYPE = _q.get('type'); // enlace nuevo del correo: no gasta el token hasta pulsar el botón
+let LINK_PENDING = FROM_LINK || !!TOKEN_HASH; // mientras se procesa un enlace del correo, la ruta normal no debe pintar la portada encima
 const sb = DEMO ? null : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
 let session = DEMO ? { user: { id:'demo', email: LANG === 'en' ? 'student@example.com' : 'alumno@ejemplo.com' } } : null;
@@ -576,6 +580,24 @@ function viewLogin(next = '#/', mode = 'login'){
     m.innerHTML = mode === 'signup' ? TXT.signupOk : TXT.resetOk;
   };
 }
+function viewConfirmLink(){
+  page(`<h2>${TXT.confirmH}</h2><p class="lead">${TXT.confirmP}</p><button class="btn" id="go" style="width:100%">${TXT.confirmBtn}</button><div class="msg" id="m"></div>`);
+  document.getElementById('go').onclick = async e => {
+    const b = e.currentTarget; b.disabled = true;
+    const { data, error } = await sb.auth.verifyOtp({ token_hash: TOKEN_HASH, type: TOKEN_TYPE });
+    history.replaceState(null, '', location.pathname);
+    if (error || !data.session){ LINK_PENDING = false; renderNav(); return page(`<h2>${TXT.expired}</h2><p class="lead">${TXT.expiredP}</p><a class="btn" href="#/entrar">${TXT.goIn}</a>`); }
+    session = data.session;
+    if (TOKEN_TYPE === 'signup'){
+      await sb.auth.signOut(); session = null; LINK_PENDING = false; renderNav();
+      viewLogin('#/', 'login');
+      const m = document.getElementById('m'); if (m) m.innerHTML = TXT.confirmed;
+      return;
+    }
+    if (TOKEN_TYPE === 'recovery' || TOKEN_TYPE === 'invite'){ window.__recovery = true; window.__redirected = true; renderNav(); return viewSetPassword('#/'); }
+    LINK_PENDING = false; renderNav(); go('#/');
+  };
+}
 function viewSetPassword(next){
   page(`<span class="label">${esc(session?.user?.email)}</span><h2>${TXT.setH}</h2><p class="lead">${TXT.setP}</p>
     <form id="f"><input type="password" id="pw" required minlength="8" placeholder="${TXT.min8}" autocomplete="new-password">
@@ -655,6 +677,7 @@ else {
   (async () => {
     const { data } = await sb.auth.getSession();
     session = data.session;
+    if (TOKEN_HASH && TOKEN_TYPE) { renderNav(); return viewConfirmLink(); }
     if (location.hash.includes('error_description')) {
       renderNav();
       return page(`<h2>${TXT.expired}</h2><p class="lead">${TXT.expiredP}</p><a class="btn" href="#/entrar">${TXT.goIn}</a>`);
